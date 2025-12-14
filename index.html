@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login - Bondon Internet Service</title>
+<style>
+body{font-family:Arial;background:#f4f6f7;display:flex;align-items:center;justify-content:center;height:100vh}
+.box{background:#fff;padding:30px;border-radius:8px;width:300px;box-shadow:0 5px 15px rgba(0,0,0,.2)}
+input,button{width:100%;padding:10px;margin:10px 0}
+button{background:#3498db;color:#fff;border:none}
+</style>
+</head>
+<body>
+<div class="box">
+<h3>Login</h3>
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+
+<script>
+const users=[
+ {u:'admin',p:'1234',r:'admin'},
+ {u:'user',p:'123',r:'user'}
+];
+function login(){
+ let u=document.getElementById('user').value;
+ let p=document.getElementById('pass').value;
+ let f=users.find(x=>x.u==u && x.p==p);
+ if(!f){alert('Invalid');return;}
+ localStorage.setItem('role',f.r);
+ location.href=f.r==='admin'?'admin.html':'user.html';
+}
+</script>
+</body>
+</html>

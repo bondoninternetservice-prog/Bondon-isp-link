@@ -1,0 +1,18 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Panel</title>
+<style>body{font-family:Arial;background:#f4f6f7}</style>
+</head>
+<body>
+<script>
+if(!localStorage.getItem('role'))location.href='index.html';
+let c=JSON.parse(localStorage.getItem('customers')||'[]');
+document.write('<h2>My Bills</h2>');
+c.forEach(x=>{
+ document.write(`<p>${x.name} | ${x.plan} Tk | ${x.paid?'Paid':'Due'}</p>`);
+});
+</script>
+</body>
+</html>
